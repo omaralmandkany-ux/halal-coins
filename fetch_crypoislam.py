@@ -130,7 +130,8 @@ TOKEN_RE = re.compile(r"^[$#]?([A-Za-z0-9]{1,14})\.?$")
 
 def symbol_from_lines(text):
     lines = [l.strip() for l in text.split("\n") if l.strip()]
-    lines = [l for l in lines if not l.startswith("#تحديث")][:3]
+    lines = [l for l in lines if not l.startswith("#تحديث") and re.search(r"[A-Za-z0-9]", l)
+             and not re.search(r"الحكم|Judge?ment|http|t\.me", l, re.I)][:3]
     if not lines:
         return None, None
     # $SYM صريح
@@ -152,7 +153,14 @@ def symbol_from_lines(text):
             sym = caps[0]
         others = [l for l in lines[:2] if l.strip("$#.") != sym]
         return sym, (others[0] if others else name)
+    # رمز بأحرف مختلطة مثل StETH بجانب اسم من عدة كلمات
+    if len(single) == 1 and len(lines) >= 2 and single[0].upper() not in STOP:
+        other = [l for l in lines[:2] if l.strip("$#.") != single[0]]
+        if other and " " in other[0].strip():
+            return single[0].upper(), other[0]
     # "Rollbit Coin  RLB" في سطر واحد
+    if len(lines) > 1 and not single:
+        return None, None
     m = re.search(r"\s([A-Z][A-Z0-9]{1,11})\s*$", lines[0])
     if m and m.group(1) not in STOP:
         return m.group(1), lines[0][:m.start()].strip()
@@ -194,7 +202,8 @@ def extract(pid, text, img):
         return None
     note = f"{name} — {LABELS[s]}"
     extra = [l.strip() for l in text.split("\n") if re.search(r"[؀-ۿ]{3}", l)
-             and "الحكم" not in l and not l.strip().startswith("#") and "اسم" not in l]
+             and "الحكم" not in l and not l.strip().startswith("#") and "اسم" not in l
+             and not re.search(r"رابط|http|▫️|عنوان", l)]
     if extra and len(extra[0]) > 10:
         note += " — " + extra[0][:140]
     return sym.upper(), {"s": s, "n": note[:250], "u": f"https://t.me/{CHANNEL}/{pid}", "id": pid}
