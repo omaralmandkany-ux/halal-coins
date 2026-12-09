@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: DUMP=1 python fetch_crypoislam.py
+      - run: python debug/photos.py
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout -b debug-dump
-          git add -f posts_dump.json && git commit -m dump && git push -f origin debug-dump
+          git add -f imgs && git commit -m dump && git push -f origin debug-dump
