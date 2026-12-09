@@ -1,0 +1,30 @@
+name: تحديث أحكام العملات من قناة كريبتو إسلام
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # كل 6 ساعات
+  workflow_dispatch:          # زر تشغيل يدوي
+  push:
+    paths:
+      - fetch_crypoislam.py
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: قراءة القناة
+        run: python fetch_crypoislam.py
+      - name: حفظ النتيجة
+        run: |
+          git config user.name "halal-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add coins.json
+          git diff --cached --quiet || git commit -m "تحديث أحكام العملات"
+          git push
