@@ -144,6 +144,8 @@ def main():
     coins = old.get("coins", {})
     last = int(old.get("last_post", 0))
 
+    dump = [] if os.environ.get("DUMP") else None
+    if dump is not None: last = 0
     found, newest, before, pages = {}, last, None, 0
     while pages < MAX_PAGES:
         url = f"https://t.me/s/{CHANNEL}" + (f"?before={before}" if before else "")
@@ -153,6 +155,7 @@ def main():
             break
         ids = [p[0] for p in posts]
         newest = max(newest, max(ids))
+        if dump is not None: dump.extend(posts)
         for pid, text in posts:
             if pid <= last:
                 continue
@@ -168,6 +171,10 @@ def main():
         before = lo
         time.sleep(0.7)
 
+    if dump is not None:
+        with open("posts_dump.json", "w", encoding="utf-8") as f:
+            json.dump(dump, f, ensure_ascii=False)
+        print("dumped", len(dump)); return
     for sym, e in found.items():
         if sym not in coins or coins[sym].get("id", 0) <= e["id"]:
             coins[sym] = e
