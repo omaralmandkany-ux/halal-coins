@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "مؤشر العملات الحلال - Halal Coin Indicator",
+  "short_name": "العملات الحلال",
+  "version": "2.0.0",
+  "description": "يُظهر بجانب كل عملة رقمية حكمها من قناة كريبتو إسلام: أخضر مباح، أحمر غير مباح، أصفر فيه شبهة. Shows each coin's Shariah ruling from the Crypto Islam channel.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.binance.com/*",
+        "*://binance.com/*",
+        "*://*.okx.com/*",
+        "*://okx.com/*"
+      ],
+      "js": [
+        "db.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "مؤشر العملات الحلال",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "https://raw.githubusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "homepage_url": "https://github.com/omaralmandkany-ux/halal-coins"
+}

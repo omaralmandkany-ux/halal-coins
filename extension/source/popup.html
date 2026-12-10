@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="ui.css">
+<style>body{width:310px;padding:14px}</style>
+</head>
+<body>
+  <h2>مؤشر العملات الحلال</h2>
+  <label class="row"><input type="checkbox" id="enabled"> إظهار العلامات في منصات التداول</label>
+
+  <input id="q" placeholder="ابحث عن عملة… مثال: BTC" autocomplete="off">
+  <div id="result" class="result"></div>
+
+  <div class="legend">
+    <span><i class="dot halal"></i>مباح <b id="c-halal"></b></span>
+    <span><i class="dot doubt"></i>شبهة <b id="c-doubt"></b></span>
+    <span><i class="dot haram"></i>غير مباح <b id="c-haram"></b></span>
+  </div>
+
+  <button id="open">الإعدادات</button>
+  <p class="note">جميع الأحكام من قناة <a href="https://t.me/CrypoIslam" target="_blank">كريبتو إسلام</a> وهي اجتهاد القناة، وقد يتغير حكم أي عملة. تأكد من اسم العملة وشعارها لأن بعض العملات تتشابه رموزها.<br><span id="upd"></span></p>
+  <script src="db.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

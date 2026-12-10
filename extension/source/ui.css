@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { font: 13px/1.6 Tahoma, "Segoe UI", Arial, sans-serif; color: #111827; background: #fff; margin: 0; }
+h2 { margin: 0 0 10px; font-size: 16px; }
+h3 { margin: 22px 0 8px; font-size: 15px; }
+input, select, textarea, button { font: inherit; }
+input[type=text], input:not([type]), select, textarea {
+  width: 100%; padding: 7px 9px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff;
+}
+button { padding: 7px 12px; border: 0; border-radius: 7px; background: #111827; color: #fff; cursor: pointer; }
+button.light { background: #e5e7eb; color: #111827; }
+button.danger { background: #dc2626; }
+.row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+#q { margin: 8px 0; }
+.result { padding: 8px 10px; border-radius: 7px; border-right: 4px solid transparent; min-height: 10px; }
+.result:empty { display: none; }
+.result.halal { background: #f0fdf4; border-color: #16a34a; }
+.result.haram { background: #fef2f2; border-color: #dc2626; }
+.result.doubt { background: #fefce8; border-color: #eab308; }
+.result.unknown { background: #f3f4f6; border-color: #9ca3af; }
+.legend { display: flex; justify-content: space-between; margin: 12px 0; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 5px; vertical-align: middle; }
+.dot.halal { background: #16a34a; } .dot.haram { background: #dc2626; } .dot.doubt { background: #eab308; }
+#open { width: 100%; }
+.note { color: #6b7280; font-size: 11.5px; margin: 10px 0 0; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 6px; border-bottom: 1px solid #f3f4f6; text-align: right; vertical-align: middle; }
+th { background: #f9fafb; position: sticky; top: 0; }
+td.sym { font-weight: 700; direction: ltr; text-align: right; width: 90px; }
+td select { width: 110px; }
+tr.halal td.sym { color: #15803d; } tr.haram td.sym { color: #b91c1c; } tr.doubt td.sym { color: #a16207; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
+.box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+.muted { color: #6b7280; }
+.flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.flex > input, .flex > select { flex: 1; min-width: 120px; }
+.ok { color: #15803d; } .err { color: #b91c1c; }

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إعدادات مؤشر العملات الحلال</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<div class="wrap">
+  <h2>إعدادات مؤشر العملات الحلال</h2>
+  <p class="muted">جميع الأحكام مأخوذة من قناة <a href="https://t.me/CrypoIslam" target="_blank">كريبتو إسلام</a> وتُحدَّث تلقائياً كل 6 ساعات. الأحكام اجتهاد القناة وقد تتغير، وتأكد دائماً من اسم العملة وشعارها لأن بعض الرموز متشابهة.</p>
+
+  <h3>طريقة العرض</h3>
+  <div class="box">
+    <label class="row"><input type="checkbox" id="enabled"> تفعيل العلامات</label>
+    <label class="row"><input type="checkbox" id="showUnknown"> إظهار علامة رمادية للعملات التي لا يوجد لها حكم في القناة (في أزواج التداول فقط)</label>
+    <div class="flex">
+      <label>الشكل:</label>
+      <select id="style"><option value="dot">نقطة ملونة</option><option value="label">كلمة (مباح / غير مباح / شبهة)</option></select>
+      <label>المكان:</label>
+      <select id="position"><option value="after">بعد اسم العملة</option><option value="before">قبل اسم العملة</option></select>
+    </div>
+  </div>
+
+  <h3>تحديث الأحكام</h3>
+  <div class="box flex">
+    <span id="syncInfo" class="muted"></span>
+    <button id="sync">تحديث الآن</button>
+    <span id="syncMsg"></span>
+  </div>
+
+  <h3>قائمة الأحكام <span id="count" class="muted"></span></h3>
+  <div class="flex" style="margin-bottom:8px">
+    <input id="filter" placeholder="بحث بالرمز أو الاسم…">
+    <select id="fs" style="max-width:150px">
+      <option value="">الكل</option><option value="halal">مباح</option><option value="doubt">فيه شبهة</option><option value="haram">غير مباح</option>
+    </select>
+  </div>
+  <div style="max-height:520px;overflow:auto;border:1px solid #e5e7eb;border-radius:10px">
+    <table><thead><tr><th>الرمز</th><th>الحكم</th><th>التفاصيل</th><th>المنشور</th></tr></thead><tbody id="tbody"></tbody></table>
+  </div>
+  <p class="muted" id="more"></p>
+
+  <details style="margin-top:22px">
+    <summary class="muted" style="cursor:pointer">تعديلات شخصية (متقدم)</summary>
+    <div class="box" style="margin-top:8px">
+      <p class="muted" style="margin-top:0">إذا أردت إخفاء علامة عملة معينة على جهازك فقط (مثلاً لتشابه رمزها مع عملة أخرى).</p>
+      <div class="flex">
+        <input id="hideSym" placeholder="الرمز مثل ABC" style="max-width:160px;direction:ltr">
+        <button id="hide" class="light">إخفاء العلامة</button>
+        <button id="reset" class="light">إلغاء كل تعديلاتي</button>
+        <span id="ioMsg"></span>
+      </div>
+      <div id="hiddenList" class="muted" style="margin-top:6px"></div>
+    </div>
+  </details>
+</div>
+<script src="db.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

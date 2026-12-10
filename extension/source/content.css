@@ -1,0 +1,57 @@
+/* نقطة ملونة بجانب اسم العملة */
+html[data-hx-pos="after"] [data-hx]::after,
+html[data-hx-pos="before"] [data-hx]::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 9px !important;
+  height: 9px !important;
+  min-width: 9px !important;
+  border-radius: 50% !important;
+  margin: 0 4px !important;
+  vertical-align: middle !important;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .85), 0 0 0 2.5px rgba(0, 0, 0, .25) !important;
+  flex: none !important;
+  position: static !important;
+}
+
+/* شكل "كلمة" بدل النقطة */
+html[data-hx-style="label"][data-hx-pos="after"] [data-hx]::after,
+html[data-hx-style="label"][data-hx-pos="before"] [data-hx]::before {
+  content: attr(data-hx-label) !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 4px !important;
+  padding: 0 4px !important;
+  font-size: 10px !important;
+  line-height: 15px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font-family: Tahoma, Arial, sans-serif !important;
+}
+
+[data-hx="halal"]::after, [data-hx="halal"]::before { background: #16a34a !important; }
+[data-hx="haram"]::after, [data-hx="haram"]::before { background: #dc2626 !important; }
+[data-hx="doubt"]::after, [data-hx="doubt"]::before { background: #eab308 !important; }
+[data-hx="unknown"]::after, [data-hx="unknown"]::before { background: #9ca3af !important; }
+
+#hx-tip {
+  display: none;
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 280px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #111827;
+  color: #f9fafb;
+  font: 12px/1.6 Tahoma, Arial, sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  pointer-events: none;
+  border-right: 4px solid #9ca3af;
+  text-align: right;
+}
+#hx-tip b { display: block; font-size: 13px; margin-bottom: 2px; }
+#hx-tip.hx-halal { border-right-color: #16a34a; }
+#hx-tip.hx-haram { border-right-color: #dc2626; }
+#hx-tip.hx-doubt { border-right-color: #eab308; }
+#hx-tip small { display: block; margin-top: 4px; color: #9ca3af; font-size: 11px; }
