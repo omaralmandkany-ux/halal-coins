@@ -1,11 +1,11 @@
 {
  "source": "https://t.me/CrypoIslam",
- "updated": "2026-12-11 23:30 UTC",
- "last_post": 6790,
- "count": 1638,
+ "updated": "2026-12-12 14:48 UTC",
+ "last_post": 6792,
+ "count": 1640,
  "stats": {
   "halal": 945,
-  "haram": 629,
+  "haram": 631,
   "doubt": 64
  },
  "coins": {
@@ -8025,6 +8025,12 @@
    "u": "https://t.me/CrypoIslam/4001",
    "id": 4001
   },
+  "STRN": {
+   "s": "haram",
+   "n": "Saturn — غير مباح",
+   "u": "https://t.me/CrypoIslam/6792",
+   "id": 6792
+  },
   "STRUMP": {
    "s": "haram",
    "n": "Super Trump — غير مباح",
@@ -9542,6 +9548,12 @@
    "n": "xHashtag AI — مباح",
    "u": "https://t.me/CrypoIslam/1830",
    "id": 1830
+  },
+  "XTEN": {
+   "s": "haram",
+   "n": "Extended — غير مباح",
+   "u": "https://t.me/CrypoIslam/6791",
+   "id": 6791
   },
   "XTER": {
    "s": "halal",
