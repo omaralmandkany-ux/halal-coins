@@ -1,11 +1,11 @@
 {
  "source": "https://t.me/CrypoIslam",
- "updated": "2026-12-15 01:42 UTC",
- "last_post": 6798,
- "count": 1640,
+ "updated": "2026-12-16 02:19 UTC",
+ "last_post": 6800,
+ "count": 1641,
  "stats": {
   "halal": 945,
-  "haram": 631,
+  "haram": 632,
   "doubt": 64
  },
  "coins": {
@@ -4646,6 +4646,12 @@
    "n": "Kyber Network Crystal v2 — غير مباح",
    "u": "https://t.me/CrypoIslam/61",
    "id": 61
+  },
+  "KNTQ": {
+   "s": "haram",
+   "n": "Kinetiq — غير مباح",
+   "u": "https://t.me/CrypoIslam/6799",
+   "id": 6799
   },
   "KOIN": {
    "s": "halal",
