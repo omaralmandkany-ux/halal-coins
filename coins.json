@@ -1,11 +1,11 @@
 {
  "source": "https://t.me/CrypoIslam",
- "updated": "2026-12-17 13:03 UTC",
- "last_post": 6802,
- "count": 1641,
+ "updated": "2026-12-17 22:04 UTC",
+ "last_post": 6805,
+ "count": 1643,
  "stats": {
-  "halal": 945,
-  "haram": 632,
+  "halal": 946,
+  "haram": 633,
   "doubt": 64
  },
  "coins": {
@@ -5985,6 +5985,12 @@
    "u": "https://t.me/CrypoIslam/3100",
    "id": 3100
   },
+  "NPC": {
+   "s": "haram",
+   "n": "Non-Playable Coin — غير مباح",
+   "u": "https://t.me/CrypoIslam/6804",
+   "id": 6804
+  },
   "NRG": {
    "s": "halal",
    "n": "Energi — مباح",
@@ -7130,6 +7136,12 @@
    "n": "Darwinia Network — مباح",
    "u": "https://t.me/CrypoIslam/1904",
    "id": 1904
+  },
+  "RITUAL": {
+   "s": "halal",
+   "n": "Ritual — مباح",
+   "u": "https://t.me/CrypoIslam/6805",
+   "id": 6805
   },
   "RIZ": {
    "s": "haram",
